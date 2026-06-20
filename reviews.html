@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Reviews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-mount"></div>
+
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content">
+
+    <div class="discover-header">
+      <h1 class="page-title"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M852-212 732-332l56-56 120 120-56 56ZM708-692l-56-56 120-120 56 56-120 120Zm-456 0L132-812l56-56 120 120-56 56ZM108-212l-56-56 120-120 56 56-120 120Zm125 92 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"/></svg> Ratings &amp; Reviews</h1>
+      <p class="page-subtitle">Rate movies you've watched and help the community find great films.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;">
+
+      <!-- Left: All Reviews -->
+      <div>
+        <div class="section-header">
+          <h2 class="section-title">Community Reviews</h2>
+          <span class="muted" style="font-size:.8rem;">Most recent first</span>
+        </div>
+        <div id="all-reviews" aria-live="polite">
+          <div class="muted" style="font-size:.85rem;">Loading reviews…</div>
+        </div>
+      </div>
+
+      <!-- Right: Write Review -->
+      <div>
+        <div class="review-form" style="position:sticky;top:calc(var(--topbar-h) + 20px);">
+          <h3 Write a Review</h3>
+
+          <div class="form-group">
+            <label for="reviewer-name">Your Name</label>
+            <input type="text" id="reviewer-name" placeholder="CinemaFan42">
+          </div>
+
+          <div class="form-group">
+            <label for="review-movie-select">Movie</label>
+            <select id="review-movie-select" class="filter-select" style="width:100%;border-radius:var(--radius-sm);padding:10px 14px;">
+              <option value="">— Select a movie —</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="star-input" id="star-input"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="review-text">Review</label>
+            <textarea id="review-text" placeholder="What made this film stand out? Be specific — your review helps others decide." style="min-height:120px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="review-tags-input">Tags <span class="muted">(comma-separated)</span></label>
+            <input type="text" id="review-tags-input" placeholder="Must-Watch, Emotional, Epic">
+          </div>
+
+          <button class="btn btn-primary" id="submit-review" style="width:100%;">Post Review</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

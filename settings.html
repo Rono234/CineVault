@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-mount"></div>
+
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content" style="max-width:720px;">
+
+    <div class="discover-header">
+      <h1 class="page-title"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z"/></svg>Settings</h1>
+      <p class="page-subtitle">Manage your account preferences and app settings.</p>
+    </div>
+
+    <h2 class="section-title mb-16">Appearance</h2>
+    <div class="settings-section" style="margin-bottom:24px;">
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Theme</h4><p>Dark mode is enabled by default</p></div>
+        <button class="btn btn-ghost btn-sm" onclick="toast('Theme toggle coming soon!','default')">Dark ▾</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Language</h4><p>Interface language</p></div>
+        <button class="btn btn-ghost btn-sm">English ▾</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Compact Mode</h4><p>Show more content per page</p></div>
+        <button class="btn btn-ghost btn-sm" onclick="this.textContent=this.textContent==='Off'?'On':'Off'">Off</button>
+      </div>
+    </div>
+
+    <h2 class="section-title mb-16">Privacy</h2>
+    <div class="settings-section" style="margin-bottom:24px;">
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Public Profile</h4><p>Anyone can see your watchlist and reviews</p></div>
+        <button class="btn btn-secondary btn-sm" onclick="this.textContent=this.textContent==='On'?'Off':'On';toast('Privacy updated','success')">On</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Show Activity to Friends</h4><p>Friends see what you're watching</p></div>
+        <button class="btn btn-secondary btn-sm" onclick="this.textContent=this.textContent==='On'?'Off':'On'">On</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Allow Recommendations</h4><p>Use my history to suggest movies</p></div>
+        <button class="btn btn-secondary btn-sm" onclick="this.textContent=this.textContent==='On'?'Off':'On'">On</button>
+      </div>
+    </div>
+
+    <h2 class="section-title mb-16">Data</h2>
+    <div class="settings-section" style="margin-bottom:24px;">
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Export Watchlist</h4><p>Download as CSV or JSON</p></div>
+        <button class="btn btn-ghost btn-sm" onclick="toast('Export started!','success')">Export</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Clear Watch History</h4><p>Removes all watched entries</p></div>
+        <button class="btn btn-danger btn-sm" onclick="if(confirm('Clear all watch history?')){toast('History cleared','default')}">Clear</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Delete Account</h4><p>Permanently remove your account and data</p></div>
+        <button class="btn btn-danger btn-sm" onclick="toast('Contact support to delete account','error')">Delete</button>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="toast('Settings saved!','success')">Save Changes</button>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

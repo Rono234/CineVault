@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Discover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-mount"></div>
+
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content">
+
+    <!-- ── Page Header ──────────────────────────────────── -->
+    <div class="discover-header">
+      <h1 class="page-title">Discover Movies</h1>
+      <p class="page-subtitle">Filter top-rated and trending movies by genre and release year.</p>
+    </div>
+
+    <!-- ── Search Bar (inline) ──────────────────────────── -->
+    <div class="filter-bar" style="margin-bottom:12px;">
+      <div class="search-bar" style="max-width:360px;flex:1;">
+        <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></span>
+        <input type="search" id="discover-search" placeholder="Search movies…" autocomplete="off" style="width:100%;">
+      </div>
+    </div>
+
+    <!-- ── Genre Chips ───────────────────────────────────── -->
+    <div class="chip-row" role="group" aria-label="Genre filter">
+      <button class="filter-chip active" data-genre="all">All</button>
+      <button class="filter-chip" data-genre="Action">Action</button>
+      <button class="filter-chip" data-genre="Drama">Drama</button>
+      <button class="filter-chip" data-genre="Comedy">Comedy</button>
+      <button class="filter-chip" data-genre="Sci-Fi">Sci-Fi</button>
+      <button class="filter-chip" data-genre="Thriller">Thriller</button>
+      <button class="filter-chip" data-genre="Animation">Animation</button>
+      <button class="filter-chip" data-genre="Crime">Crime</button>
+      <button class="filter-chip" data-genre="Horror">Horror</button>
+      <button class="filter-chip" data-genre="Romance">Romance</button>
+      <button class="filter-chip" data-genre="Fantasy">Fantasy</button>
+      <button class="filter-chip" data-genre="History">History</button>
+    </div>
+
+    <!-- ── Filter Dropdowns ─────────────────────────────── -->
+    <div class="filter-bar">
+      <label for="genre-filter" class="muted" style="font-size:.8rem;font-weight:600;">Filter:</label>
+      <select class="filter-select" id="genre-filter" aria-label="Filter by genre">
+        <option value="all">Genre: All</option>
+        <option value="Action">Action</option>
+        <option value="Drama">Drama</option>
+        <option value="Comedy">Comedy</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Thriller">Thriller</option>
+        <option value="Animation">Animation</option>
+        <option value="Crime">Crime</option>
+        <option value="Romance">Romance</option>
+        <option value="Fantasy">Fantasy</option>
+        <option value="History">History</option>
+        <option value="Music">Music</option>
+        <option value="Adventure">Adventure</option>
+      </select>
+
+      <select class="filter-select" id="year-filter" aria-label="Filter by year">
+        <option value="all">Year: All</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2016">2016</option>
+        <option value="2014">2014</option>
+        <option value="2010">2010</option>
+        <option value="2008">2008</option>
+        <option value="2001">2001</option>
+        <option value="1999">1999</option>
+        <option value="1994">1994</option>
+        <option value="1972">1972</option>
+      </select>
+
+      <select class="filter-select" id="sort-filter" aria-label="Sort movies">
+        <option value="rating">Sort: Top Rated</option>
+        <option value="year">Sort: Newest</option>
+        <option value="title">Sort: A–Z</option>
+      </select>
+    </div>
+
+    <!-- ── Results Grid ──────────────────────────────────── -->
+    <div class="movie-grid" id="discover-grid" aria-live="polite"></div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Movie Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-mount"></div>
+
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content">
+
+    <!-- ── Backdrop Hero ────────────────────────────────── -->
+    <div style="position:relative;height:240px;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:32px;">
+      <div id="detail-backdrop" style="position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg-primary) 20%,transparent);"></div>
+      <a href="javascript:history.back()" class="btn btn-ghost btn-sm" style="position:absolute;top:16px;left:16px;z-index:2;">← Back</a>
+    </div>
+
+    <!-- ── Movie Info Block ──────────────────────────────── -->
+    <div class="detail-hero">
+      <div class="detail-poster" id="detail-poster">
+        <img src="" alt="Movie Poster" loading="lazy" onerror="this.style.background='var(--bg-card)'">
+      </div>
+
+      <div class="detail-info">
+        <h1 class="detail-title" id="detail-title">Loading…</h1>
+
+        <div class="detail-meta-row">
+          <span class="detail-rating-big" id="detail-rating">★ —</span>
+          <span class="info-chip" id="detail-year">—</span>
+          <span class="info-chip" id="detail-duration">—</span>
+          <span class="info-chip">Dir. <strong id="detail-director">—</strong></span>
+        </div>
+
+        <div class="detail-genres" id="detail-genres" style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+
+        <p class="detail-desc" id="detail-desc">Loading description…</p>
+
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-lg" id="watch-btn">▶ Watch Trailer</button>
+          <button class="btn btn-secondary btn-lg" id="wl-btn">+ Watchlist</button>
+          <button class="btn btn-ghost btn-lg" onclick="toast('Added to list!','success')">📋 Add to List</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tabs ────────────────────────────────────────────── -->
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview" data-tab-group="detail" role="tab" aria-selected="true">Overview</button>
+      <button class="tab-btn" data-tab="cast" data-tab-group="detail" role="tab">Cast</button>
+      <button class="tab-btn" data-tab="reviews" data-tab-group="detail" role="tab">Reviews</button>
+      <button class="tab-btn" data-tab="similar" data-tab-group="detail" role="tab">Similar</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div data-tab-content="overview">
+      <div class="section-header">
+        <h2 class="section-title">Cast</h2>
+      </div>
+      <div class="cast-grid" id="cast-grid"></div>
+
+      <div class="divider"></div>
+      <h2 class="section-title mb-16">Movie Details</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:32px;">
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+          <div class="muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">Director</div>
+          <div style="font-weight:600;font-size:.9rem;" id="detail-director-card">—</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+          <div class="muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">Runtime</div>
+          <div style="font-weight:600;font-size:.9rem;" id="detail-duration-card">—</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+          <div class="muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">Release Year</div>
+          <div style="font-weight:600;font-size:.9rem;" id="detail-year-card">—</div>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+          <div class="muted" style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">IMDb Rating</div>
+          <div style="font-weight:700;font-size:.9rem;color:var(--gold);" id="detail-rating-card">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cast Tab -->
+    <div data-tab-content="cast" class="hidden">
+      <h2 class="section-title mb-16">Full Cast & Crew</h2>
+      <div class="cast-grid" id="cast-grid-tab"></div>
+    </div>
+
+    <!-- Reviews Tab -->
+    <div data-tab-content="reviews" class="hidden">
+
+      <!-- Write Review -->
+      <div class="review-form mb-24" id="review-form">
+        <h3> Write a Review</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="reviewer-name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Rating</label>
+          <div class="star-input" id="star-input"></div>
+        </div>
+        <div class="form-group">
+          <label>Your Review</label>
+          <textarea id="review-text" placeholder="What did you think? Be specific — your review helps others decide what to watch."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Tags <span class="muted">(comma-separated, e.g. "Must-Watch, Emotional")</span></label>
+          <input type="text" id="review-tags-input" placeholder="Drama, Must-Watch, Emotional">
+        </div>
+        <button class="btn btn-primary" id="submit-review">Post Review</button>
+      </div>
+
+      <!-- Existing Reviews -->
+      <div class="section-header">
+        <h2 class="section-title">Community Reviews</h2>
+      </div>
+      <div id="reviews-container"></div>
+    </div>
+
+    <!-- Similar Tab -->
+    <div data-tab-content="similar" class="hidden">
+      <h2 class="section-title mb-16">You Might Also Like</h2>
+      <div class="movie-grid" id="similar-grid"></div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+<script>
+  // Sync detail cards after init
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const sync = (from, to) => {
+        const src = document.getElementById(from);
+        const dst = document.getElementById(to);
+        if (src && dst) dst.textContent = src.textContent;
+      };
+      sync('detail-director', 'detail-director-card');
+      sync('detail-duration', 'detail-duration-card');
+      sync('detail-year',     'detail-year-card');
+      sync('detail-rating',   'detail-rating-card');
+
+      // Duplicate cast to cast tab
+      const ct = document.getElementById('cast-grid-tab');
+      const cs = document.getElementById('cast-grid');
+      if (ct && cs) ct.innerHTML = cs.innerHTML;
+    }, 100);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Sidebar Mount -->
+<div id="sidebar-mount"></div>
+
+<!-- Main Content -->
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content">
+
+    <!-- ── Hero Banner ─────────────────────────────────── -->
+    <section class="hero" aria-label="Featured Movie">
+      <div class="hero-bg" style="background-image:url('https://wallpapers.com/images/featured/interstellar-d5hpgadclxszmpeh.jpg');"></div>
+      <div class="hero-content">
+        <div class="hero-badge">⭐ Featured Tonight</div>
+        <h1 class="hero-title">Interstellar</h1>
+        <div class="hero-meta">
+          <span>2014</span>
+          <span>•</span>
+          <span>Sci-Fi, Drama</span>
+          <span>•</span>
+          <span class="rating">★ 9.3</span>
+        </div>
+        <p class="hero-desc">A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival — leaving behind everything they love.</p>
+        <div class="hero-actions">
+          <a href="movie-details.html?id=8" class="btn btn-primary">▶ Play Trailer</a>
+          <button class="btn btn-secondary" onclick="addToWatchlist(8)" data-wl-id="8">+ Watchlist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Trending ─────────────────────────────────────── -->
+    <section aria-labelledby="trending-title">
+      <div class="section-header">
+        <h2 class="section-title" id="trending-title"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5c518"><path d="M160-400q0-105 50-187t110-138q60-56 110-85.5l50-29.5v132q0 37 25 58.5t56 21.5q17 0 32.5-7t28.5-23l18-22q72 42 116 116.5T800-400q0 88-43 160.5T644-125q17-24 26.5-52.5T680-238q0-40-15-75.5T622-377L480-516 339-377q-29 29-44 64t-15 75q0 32 9.5 60.5T316-125q-70-42-113-114.5T160-400Zm320-4 85 83q17 17 26 38t9 45q0 49-35 83.5T480-120q-50 0-85-34.5T360-238q0-23 9-44.5t26-38.5l85-83Z"/></svg> <span class="accent">Trending</span> Now</h2>
+        <a href="discover.html" class="see-all">See all →</a>
+      </div>
+      <div class="movie-grid" id="trending-grid"></div>
+    </section>
+
+    <!-- ── Top Rated ─────────────────────────────────────── -->
+    <section aria-labelledby="top-rated-title">
+      <div class="section-header">
+        <h2 class="section-title" id="top-rated-title"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5c518"><path d="M852-212 732-332l56-56 120 120-56 56ZM708-692l-56-56 120-120 56 56-120 120Zm-456 0L132-812l56-56 120 120-56 56ZM108-212l-56-56 120-120 56 56-120 120Zm125 92 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"/></svg> <span class="accent">Top Rated</span></h2>
+        <a href="discover.html?sort=rating" class="see-all">See all →</a>
+      </div>
+      <div class="movie-grid" id="top-rated-grid"></div>
+    </section>
+
+    <!-- ── Upcoming Releases ──────────────────────────────── -->
+    <section aria-labelledby="upcoming-title">
+      <div class="section-header">
+        <h2 class="section-title" id="upcoming-title"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5c518"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Z"/></svg> <span class="accent">Upcoming</span> Releases</h2>
+        <a href="calendar.html" class="see-all">See calendar →</a>
+      </div>
+      <div class="movie-row" id="upcoming-row"></div>
+    </section>
+
+  </div><!-- /page-content -->
+</div><!-- /main-content -->
+
+<div id="toast-container"></div>
+
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

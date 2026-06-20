@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineVault — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-mount"></div>
+
+<div class="main-content">
+  <div id="topbar-mount"></div>
+
+  <div class="page-content">
+
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+      <div class="profile-avatar-lg">R</div>
+      <div class="profile-details">
+        <h2>Raneen</h2>
+        <p class="muted" style="font-size:.85rem;">@raneen · Level 12 Cinephile</p>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px;max-width:260px;">
+          <div style="flex:1;background:var(--border);height:6px;border-radius:99px;overflow:hidden;">
+            <div id="xp-fill" style="height:100%;background:var(--gold);border-radius:99px;width:62%;"></div>
+          </div>
+          <span style="font-size:.75rem;color:var(--text-secondary);white-space:nowrap;"><span id="stat-xp">1240</span> / 2000 XP</span>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-item"><div class="stat-value" id="stat-movies">212</div><div class="stat-label">Watched</div></div>
+          <div class="stat-item"><div class="stat-value" id="stat-watchlist">34</div><div class="stat-label">Watchlist</div></div>
+          <div class="stat-item"><div class="stat-value" id="stat-reviews">8</div><div class="stat-label">Reviews</div></div>
+        </div>
+      </div>
+      <div style="margin-left:auto;">
+        <button class="btn btn-secondary" onclick="toast('Edit profile coming soon!','default')">✏️ Edit Profile</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+
+      <!-- Account Settings -->
+      <div>
+        <h2 class="section-title mb-16">⚙️ Account Settings</h2>
+        <div class="settings-section">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Email Address</h4>
+              <p>raneen@example.com</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Email update coming soon!','default')">Change</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Password</h4>
+              <p>Last changed 3 months ago</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Password update coming soon!','default')">Change</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Display Name</h4>
+              <p>Raneen</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Name update coming soon!','default')">Edit</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Profile Visibility</h4>
+              <p>Public — friends can see your watchlist</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Visibility toggled!','success')">Toggle</button>
+          </div>
+        </div>
+
+        <h2 class="section-title mb-16 mt-auto" style="margin-top:24px;"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80H160ZM480-80q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80Z"/></svg> Notifications</h2>
+        <div class="settings-section">
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>New Releases</h4>
+              <p>Upcoming movies on your watchlist</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="this.textContent=this.textContent==='On'?'Off':'On'">On</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Friend Activity</h4>
+              <p>When friends add or review movies</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="this.textContent=this.textContent==='On'?'Off':'On'">On</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h4>Weekly Digest</h4>
+              <p>Personalized movie recommendations</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="this.textContent=this.textContent==='Off'?'On':'Off'">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div>
+        <h2 class="section-title mb-16"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M80-120v-480h220v480H80Zm290 0v-720h220v720H370Zm290 0v-400h220v400H660Z"/></svg> My Stats</h2>
+        <div class="settings-section" style="margin-bottom:24px;">
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Favorite Genre</h4><p>Sci-Fi / Drama</p></div>
+            <span class="settings-row-action"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m98-537 168-168q14-14 33-20t39-2l52 11q-54 64-85 116t-60 126L98-537Zm205 91q23-72 62.5-136T461-702q88-88 201-131.5T873-860q17 98-26 211T716-448q-55 55-120 95.5T459-289L303-446Zm332.5-97q33.5 0 56.5-23t23-56.5q0-33.5-23-56.5t-56.5-23q-33.5 0-56.5 23t-23 56.5q0 33.5 23 56.5t56.5 23ZM551-85l-64-147q74-29 126.5-60T730-377l10 52q4 20-2 39.5T718-252L551-85ZM162-318q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-25 25-83.5 43T87-74q14-103 32-161t43-83Z"/></svg><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M593-327q47-47 47-113H320q0 66 47 113t113 47q66 0 113-47ZM480-80q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-440v-440h720v440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80ZM280-600h160q0-33-23.5-56.5T360-680q-33 0-56.5 23.5T280-600Zm240 0h160q0-33-23.5-56.5T600-680q-33 0-56.5 23.5T520-600Z"/></svg></span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Movies This Month</h4><p>4 films watched</p></div>
+            <span class="settings-row-action"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Z"/></svg></span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Average Rating Given</h4><p>★ 8.4 / 10</p></div>
+            <span class="settings-row-action" style="color:var(--gold);"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"/></svg></span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Total Hours Watched</h4><p>~424 hours</p></div>
+            <span class="settings-row-action"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M339.5-108.5q-65.5-28.5-114-77t-77-114Q120-365 120-440t28.5-140.5q28.5-65.5 77-114t114-77Q405-800 480-800t140.5 28.5q65.5 28.5 114 77t77 114Q840-515 840-440t-28.5 140.5q-28.5 65.5-77 114t-114 77Q555-80 480-80t-140.5-28.5ZM592-272l56-56-128-128v-184h-80v216l152 152ZM224-866l56 56-170 170-56-56 170-170Zm512 0 170 170-56 56-170-170 56-56Z"/></svg></span>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Longest Streak</h4><p>12 days in a row</p></div>
+            <span class="settings-row-action"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M160-400q0-105 50-187t110-138q60-56 110-85.5l50-29.5v132q0 37 25 58.5t56 21.5q17 0 32.5-7t28.5-23l18-22q72 42 116 116.5T800-400q0 88-43 160.5T644-125q17-24 26.5-52.5T680-238q0-40-15-75.5T622-377L480-516 339-377q-29 29-44 64t-15 75q0 32 9.5 60.5T316-125q-70-42-113-114.5T160-400Zm320-4 85 83q17 17 26 38t9 45q0 49-35 83.5T480-120q-50 0-85-34.5T360-238q0-23 9-44.5t26-38.5l85-83Z"/></svg></span>
+          </div>
+        </div>
+
+        <h2 class="section-title mb-16"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M579-481q41-41 41-99t-41-99q-41-41-99-41t-99 41q-41 41-41 99t41 99q41 41 99 41t99-41ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-46q-54-53-125.5-83.5T480-360q-83 0-154.5 30.5T200-246v46Z"/></svg> Account</h2>
+        <div class="settings-section">
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Export Data</h4><p>Download your watchlist and reviews</p></div>
+            <button class="btn btn-ghost btn-sm" onclick="toast('Export started!','success')">Export</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info"><h4>Log Out</h4><p>Sign out of this device</p></div>
+            <button class="btn btn-danger btn-sm" onclick="toast('Logged out','default')">Log Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/nav.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
